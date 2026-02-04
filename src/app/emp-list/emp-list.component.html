@@ -1,0 +1,36 @@
+<div class="employee-list-container">
+    <h3 style="text-align: center;">Shopping Items</h3>
+    <button routerLink="/emp-add" class="edit-button">Add Employee</button>
+   &nbsp; &nbsp; 
+   <input type="text" [(ngModel)]="Search">
+    <button class="Seach-button" (click)="FillterProducts()">Search</button>
+    <table class="employee-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Price</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Image</th>
+            <th>Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of data">
+            <td>{{ item.id }}</td>
+            <td>{{ item.title }}</td>
+            <td>${{ item.price }}</td>
+            <td>{{ item.description }}</td>
+            <td>{{ item.category }}</td>
+            <td><img [src]="item.image" alt="{{ item.title }}" width="50"></td>
+            <td>{{ item.rating.rate }} ({{ item.rating.count }} reviews)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div *ngIf="AllProduct.length>0 && data.length==0">
+        <h4 style="color: brown;">No Item available</h4>
+      </div>
+    </div>
+
+

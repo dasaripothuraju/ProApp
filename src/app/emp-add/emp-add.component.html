@@ -1,0 +1,45 @@
+<!-- <div class="contact-container">
+    <h1>New Iteam</h1>
+        <form #ProductFrom='ngForm' (ngSubmit)="addItem(ProductFrom.value)">
+          
+          <div class="form-group">
+            <label>Title: <input  ngModel name="title" required></label>
+          </div> 
+          <div class="form-group">
+            <label>Price: <input ngModel name="price" type="number" required></label>
+          </div>
+          <div class="form-group">
+            <label>Description: <input ngModel name="description" required></label>
+          </div>
+          <div class="form-group">
+            <label>Category: <input ngModel name="category" required></label>
+          </div>
+          <div class="form-group">
+            <label>Image URL: <input ngModel name="image" required></label>
+          </div>
+          <div class="form-group">
+            <label>Rating: <input ngModel name="rate" type="number" step="0.1" required></label>
+          </div>
+          <div class="form-group">
+            <label>Rating Count: <input ngModel name="count" type="number" required></label>
+          </div>
+          <button type="submit" class="submit-button">Add Item</button>
+        </form>
+    </div> -->
+
+    <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+      <label>Title:</label>
+      <input type="text" formControlName="title">
+      <div *ngIf="postForm.controls['title'].invalid && postForm.controls['title'].touched">
+        Title is required (min 5 characters).
+      </div>
+    
+      <label>Content:</label>
+      <textarea formControlName="content"></textarea>
+      <div *ngIf="postForm.controls['content'].invalid && postForm.controls['content'].touched">
+        Content is required (max 500 characters).
+      </div>
+    
+      <button type="submit" [disabled]="postForm.invalid">Submit</button>
+    </form>
+    
